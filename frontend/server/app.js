@@ -26,6 +26,15 @@ function createApp() {
   app.use('/api/vendors', vendorsRoutes)
   app.use('/api/approvals', approvalsRoutes)
   app.use('/api/analytics', analyticsRoutes)
+
+  // Serve React static build in production (Cloud Run)
+  if (process.env.NODE_ENV === 'production') {
+    const path = require('path')
+    const dist = path.join(__dirname, '../dist')
+    app.use(express.static(dist))
+    app.get('*', (req, res) => res.sendFile(path.join(dist, 'index.html')))
+  }
+
   app.use(errorHandler)
 
   return app
