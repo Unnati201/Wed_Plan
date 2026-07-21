@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; color: #333; background: #fff; font-size: 13px; }
+  .header { background: linear-gradient(135deg, #e91e63, #c2185b); color: white; padding: 40px; text-align: center; }
+  .header h1 { font-family: 'Playfair Display', serif; font-size: 32px; letter-spacing: 2px; }
+  .header p { margin-top: 8px; opacity: 0.9; font-size: 14px; }
+  .badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 16px; border-radius: 20px; margin-top: 12px; font-size: 13px; }
+  .body { padding: 32px 40px; }
+  .section { margin-bottom: 28px; }
+  .section-title { font-family: 'Playfair Display', serif; color: #c2185b; font-size: 18px; border-bottom: 2px solid #fce4ec; padding-bottom: 6px; margin-bottom: 14px; }
+  .summary { line-height: 1.7; color: #555; font-size: 13.5px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th { background: #fce4ec; color: #c2185b; padding: 10px 12px; text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f5f5f5; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .total-row td { font-weight: 700; background: #fce4ec; color: #c2185b; }
+  .price { font-weight: 500; color: #333; }
+  .timeline-item { display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-start; }
+  .timeline-dot { width: 10px; height: 10px; border-radius: 50%; background: #e91e63; flex-shrink: 0; margin-top: 4px; }
+  .timeline-week { font-weight: 600; color: #c2185b; min-width: 160px; font-size: 12px; }
+  .next-step { padding: 8px 0; display: flex; gap: 10px; border-bottom: 1px solid #fce4ec; }
+  .step-num { font-weight: 700; color: #e91e63; min-width: 22px; }
+  .footer { background: #fce4ec; padding: 24px 40px; text-align: center; color: #888; font-size: 11px; margin-top: 20px; }
+  .footer strong { color: #c2185b; }
+  .highlight { background: #fff9c4; padding: 12px 16px; border-left: 4px solid #FFD700; border-radius: 0 4px 4px 0; margin-bottom: 16px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>💍 WeddingAI Planning</h1>
+  <p>Personalized Wedding Proposal</p>
+  <div class="badge">Prepared exclusively for {{ lead_name }}</div>
+</div>
+
+<div class="body">
+  <div class="section">
+    <div class="highlight">
+      <strong>Wedding Date:</strong> {{ wedding_date }} &nbsp;|&nbsp;
+      <strong>Guests:</strong> {{ guest_count }} &nbsp;|&nbsp;
+      <strong>Location:</strong> {{ location }}
+    </div>
+    <div class="section-title">{{ title }}</div>
+    <p class="summary">{{ summary }}</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Recommended Vendors</div>
+    <table>
+      <thead><tr><th>Category</th><th>Vendor</th><th>Estimated Price</th><th>Why We Recommend</th></tr></thead>
+      <tbody>
+        {% for v in recommended_vendors %}
+        <tr>
+          <td>{{ v.category | capitalize }}</td>
+          <td><strong>{{ v.vendor_name }}</strong></td>
+          <td class="price">₹{{ "{:,.0f}".format(v.estimated_price) }}</td>
+          <td style="color:#666">{{ v.reason }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Budget Breakdown</div>
+    <table>
+      <thead><tr><th>Item</th><th>Minimum</th><th>Maximum</th></tr></thead>
+      <tbody>
+        {% for item in budget_breakdown.items %}
+        <tr>
+          <td>{{ item.name }}</td>
+          <td class="price">₹{{ "{:,.0f}".format(item.min) }}</td>
+          <td class="price">₹{{ "{:,.0f}".format(item.max) }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="total-row">
+          <td>TOTAL ESTIMATE</td>
+          <td>₹{{ "{:,.0f}".format(budget_breakdown.total_min) }}</td>
+          <td>₹{{ "{:,.0f}".format(budget_breakdown.total_max) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Wedding Timeline</div>
+    {% for t in timeline %}
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <span class="timeline-week">{{ t.week }}</span>
+      <span>{{ t.milestone }}</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="section">
+    <div class="section-title">Next Steps</div>
+    {% for i, step in enumerate(next_steps, 1) %}
+    <div class="next-step">
+      <span class="step-num">{{ i }}.</span>
+      <span>{{ step }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="footer">
+  <strong>WeddingAI Planning</strong> · Your dream wedding, expertly planned<br>
+  This proposal is valid for 7 days · All prices are estimates subject to vendor confirmation
+</div>
+</body>
+</html>

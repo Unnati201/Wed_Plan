@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.log
+
+# Node
+node_modules/
+dist/
+
+# Secrets — NEVER commit
+.env
+.env.local
+*.env
+
+# GCP credentials — NEVER commit
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+
+# OS
+.DS_Store
+Thumbs.db
